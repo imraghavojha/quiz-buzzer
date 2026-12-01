@@ -1,0 +1,84 @@
+.chip-map {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip-map li {
+  display: flex;
+  flex-direction: column;
+  padding: .875rem;
+  border: 1px solid var(--rule);
+  border-radius: .25rem;
+  background: #fffdf9;
+}
+.chip-map h3 {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  font: 650 1.125rem var(--mono);
+}
+.chip-map h3 span { color: var(--accent); font-size: .8125rem; }
+.chip-map h3 code { font: inherit; }
+.chip-map p { margin: .375rem 0 .75rem; font-size: .9375rem; }
+.chip-map dl {
+  margin-top: auto;
+  padding-top: .5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .8125rem;
+}
+.chip-map dl div { display: flex; justify-content: space-between; gap: .375rem; }
+.chip-map dd { color: var(--ink); font-family: var(--mono); }
+
+summary { cursor: pointer; }
+summary:hover { color: var(--accent); }
+.pin-reference { margin-top: .75rem; }
+.pin-reference summary { padding: .25rem 0; color: var(--accent); font-size: .9375rem; font-weight: 650; }
+.pin-reference .pin-table { margin-top: .75rem; }
+
+#build .step { height: 100%; grid-template-rows: 1fr auto; }
+#build .step .still, #build .clip {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 16 / 10;
+  background: white;
+}
+#build .still img { width: 100%; height: 100%; object-fit: contain; }
+.repeat { margin-top: 1.25rem; color: var(--muted); font-size: .9375rem; }
+
+.build-reference { border-top: 1px solid var(--rule); }
+.build-reference summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  list-style: none;
+}
+.build-reference summary::-webkit-details-marker { display: none; }
+.build-reference h2 { font-size: clamp(1.25rem, 2vw, 1.5rem); letter-spacing: -.035em; }
+.build-reference summary::after { content: "+"; color: var(--accent); font: 1.3rem var(--mono); }
+.build-reference[open] summary::after { content: "−"; }
+.reference-body { margin: 0 0 1.5rem calc(clamp(10rem, 16vw, 12rem) + 1.5rem); }
+.pin-table + .wiring-key { margin-top: .875rem; }
+.build-notes { margin: 0; padding-left: 1.15rem; color: var(--muted); }
+.build-notes li::marker { color: var(--accent); }
+
+@media (max-width: 65rem) {
+  .chip-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 51rem) {
+  .reference-body { margin-left: 0; }
+}
+@media (max-width: 33rem) {
+  .chip-map li { padding: .75rem; }
+  .chip-map dl div { flex-wrap: wrap; }
+  .chip-map dd { margin-left: auto; }
+}
+
+/* Show the relevant schematic block when a recording and its poster are unavailable. */
+img[data-region="supply"] { object-view-box: inset(61% 58% 17% 18%); }
+img[data-region="buttons"] { object-view-box: inset(8.7% 68% 64.7% 2%); }
+img[data-region="labels"] { object-view-box: inset(12.3% 9.8% 73.4% 74%); }
