@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0" version="1.0">
+  This file is intended to be loaded by Logisim-evolution v5.1.0(https://github.com/logisim-evolution/).
+
+  <lib desc="#Wiring" name="0">
+    <tool name="Pin">
+      <a name="appearance" val="classic" />
+    </tool>
+  </lib>
+  <lib desc="#Gates" name="1" />
+  <lib desc="#Plexers" name="2" />
+  <lib desc="#Arithmetic" name="3" />
+  <lib desc="#FPArithmetic" name="4" />
+  <lib desc="#Memory" name="5" />
+  <lib desc="#I/O" name="6" />
+  <lib desc="#TTL" name="7" />
+  <lib desc="#TCL" name="8" />
+  <lib desc="#Base" name="9" />
+  <lib desc="#BFH-Praktika" name="10" />
+  <lib desc="#Input/Output-Extra" name="11" />
+  <lib desc="#Soc" name="12" />
+  <main name="QuizBuzzer" />
+  <options>
+    <a name="gateUndefined" val="ignore" />
+    <a name="simlimit" val="1000" />
+    <a name="simrand" val="0" />
+  </options>
+  <mappings>
+    <tool map="Button2" name="Poke Tool" />
+    <tool map="Button3" name="Menu Tool" />
+    <tool map="Ctrl Button1" name="Menu Tool" />
+  </mappings>
+  <toolbar>
+    <tool name="Poke Tool" />
+    <tool name="Edit Tool" />
+    <tool name="Wiring Tool" />
+    <tool name="Text Tool" />
+    <tool name="Image" />
+    <sep />
+    <tool name="Pin" />
+    <tool name="Pin">
+      <a name="facing" val="west" />
+      <a name="type" val="output" />
+    </tool>
+    <sep />
+    <tool name="NOT Gate" />
+    <tool name="AND Gate" />
+    <tool name="OR Gate" />
+    <tool name="XOR Gate" />
+    <tool name="NAND Gate" />
+    <tool name="NOR Gate" />
+    <sep />
+    <tool name="D Flip-Flop" />
+    <tool name="Register" />
+  </toolbar>
+  <circuit name="QuizBuzzer">
+    <a name="appearance" val="logisim_evolution" />
+    <a name="circuit" val="QuizBuzzer" />
+    <a name="circuitnamedboxfixedsize" val="true" />
+    <a name="simulationFrequency" val="4.0" />
+    <wire from="(130,200)" to="(220,200)" />
+    <wire from="(220,200)" to="(270,200)" />
+    <wire from="(220,200)" to="(220,480)" />
+    <wire from="(220,480)" to="(260,480)" />
+    <wire from="(130,500)" to="(270,500)" />
+    <wire from="(160,130)" to="(160,140)" />
+    <wire from="(160,140)" to="(440,140)" />
+    <wire from="(440,140)" to="(440,180)" />
+    <wire from="(440,180)" to="(550,180)" />
+    <wire from="(70,140)" to="(160,140)" />
+    <wire from="(70,140)" to="(70,560)" />
+    <wire from="(70,560)" to="(440,560)" />
+    <wire from="(440,520)" to="(440,560)" />
+    <wire from="(440,520)" to="(550,520)" />
+    <wire from="(320,220)" to="(390,220)" />
+    <wire from="(390,220)" to="(390,310)" />
+    <wire from="(390,310)" to="(560,310)" />
+    <wire from="(560,290)" to="(560,310)" />
+    <wire from="(540,290)" to="(560,290)" />
+    <wire from="(320,480)" to="(390,480)" />
+    <wire from="(390,390)" to="(390,480)" />
+    <wire from="(390,390)" to="(560,390)" />
+    <wire from="(560,390)" to="(560,410)" />
+    <wire from="(540,410)" to="(560,410)" />
+    <wire from="(460,270)" to="(480,270)" />
+    <wire from="(460,220)" to="(460,270)" />
+    <wire from="(460,220)" to="(550,220)" />
+    <wire from="(630,200)" to="(630,250)" />
+    <wire from="(540,250)" to="(630,250)" />
+    <wire from="(460,430)" to="(480,430)" />
+    <wire from="(460,430)" to="(460,480)" />
+    <wire from="(460,480)" to="(550,480)" />
+    <wire from="(630,450)" to="(630,500)" />
+    <wire from="(540,450)" to="(630,450)" />
+    <wire from="(610,200)" to="(630,200)" />
+    <wire from="(630,200)" to="(650,200)" />
+    <wire from="(650,200)" to="(680,200)" />
+    <wire from="(680,180)" to="(680,200)" />
+    <wire from="(680,180)" to="(730,180)" />
+    <wire from="(610,500)" to="(630,500)" />
+    <wire from="(630,500)" to="(650,500)" />
+    <wire from="(650,500)" to="(680,500)" />
+    <wire from="(680,500)" to="(680,520)" />
+    <wire from="(680,520)" to="(730,520)" />
+    <wire from="(650,200)" to="(650,320)" />
+    <wire from="(450,320)" to="(650,320)" />
+    <wire from="(450,320)" to="(450,360)" />
+    <wire from="(240,360)" to="(450,360)" />
+    <wire from="(240,360)" to="(240,460)" />
+    <wire from="(240,460)" to="(260,460)" />
+    <wire from="(650,380)" to="(650,500)" />
+    <wire from="(500,380)" to="(650,380)" />
+    <wire from="(500,340)" to="(500,380)" />
+    <wire from="(240,340)" to="(500,340)" />
+    <wire from="(240,240)" to="(240,340)" />
+    <wire from="(240,240)" to="(260,240)" />
+    <wire from="(690,350)" to="(710,350)" />
+    <wire from="(710,220)" to="(730,220)" />
+    <wire from="(710,220)" to="(710,350)" />
+    <wire from="(710,350)" to="(710,480)" />
+    <wire from="(710,480)" to="(730,480)" />
+    <wire from="(780,200)" to="(820,200)" />
+    <wire from="(780,500)" to="(820,500)" />
+    <comp lib="9" loc="(487,98)" name="Text">
+      <a name="text" val="Quiz Buzzer" />
+      <a name="font" val="SansSerif bold 25" />
+      <a name="halign" val="center" />
+    </comp>
+    <comp lib="9" loc="(650,180)" name="Text">
+      <a name="text" val="L1" />
+      <a name="font" val="SansSerif bold 14" />
+      <a name="halign" val="center" />
+      <a name="valign" val="center" />
+    </comp>
+    <comp lib="9" loc="(650,520)" name="Text">
+      <a name="text" val="L2" />
+      <a name="font" val="SansSerif bold 14" />
+      <a name="halign" val="center" />
+      <a name="valign" val="center" />
+    </comp>
+    <comp lib="6" loc="(130,200)" name="Button">
+      <a name="label" val="P1" />
+      <a name="color" val="#f9d9d6" />
+      <a name="labelcolor" val="#28354a" />
+    </comp>
+    <comp lib="6" loc="(130,500)" name="Button">
+      <a name="label" val="P2" />
+      <a name="color" val="#d7eafa" />
+      <a name="labelcolor" val="#28354a" />
+    </comp>
+    <comp lib="6" loc="(160,130)" name="Button">
+      <a name="facing" val="south" />
+      <a name="label" val="RESET" />
+      <a name="color" val="#eef0f4" />
+      <a name="labelcolor" val="#28354a" />
+    </comp>
+    <comp lib="0" loc="(690,350)" name="Clock">
+      <a name="label" val="CLK" />
+      <a name="labelfont" val="SansSerif bold 16" />
+    </comp>
+    <comp lib="1" loc="(320,220)" name="AND Gate">
+      <a name="inputs" val="2" />
+      <a name="negate1" val="true" />
+    </comp>
+    <comp lib="1" loc="(320,480)" name="AND Gate">
+      <a name="inputs" val="3" />
+      <a name="negate0" val="true" />
+      <a name="negate1" val="true" />
+    </comp>
+    <comp lib="1" loc="(610,200)" name="NOR Gate">
+      <a name="inputs" val="2" />
+    </comp>
+    <comp lib="1" loc="(480,270)" name="NOR Gate">
+      <a name="inputs" val="2" />
+      <a name="facing" val="west" />
+    </comp>
+    <comp lib="1" loc="(480,430)" name="NOR Gate">
+      <a name="inputs" val="2" />
+      <a name="facing" val="west" />
+    </comp>
+    <comp lib="1" loc="(610,500)" name="NOR Gate">
+      <a name="inputs" val="2" />
+    </comp>
+    <comp lib="1" loc="(780,200)" name="AND Gate">
+      <a name="inputs" val="2" />
+    </comp>
+    <comp lib="1" loc="(780,500)" name="AND Gate">
+      <a name="inputs" val="2" />
+    </comp>
+    <comp lib="6" loc="(820,200)" name="LED">
+      <a name="label" val="P1_LED" />
+      <a name="labelvisible" val="false" />
+      <a name="color" val="#f04b47" />
+      <a name="offcolor" val="#5e5056" />
+      <a name="labelcolor" val="#28354a" />
+    </comp>
+    <comp lib="6" loc="(820,500)" name="LED">
+      <a name="label" val="P2_LED" />
+      <a name="labelvisible" val="false" />
+      <a name="color" val="#278ff1" />
+      <a name="offcolor" val="#48586b" />
+      <a name="labelcolor" val="#28354a" />
+    </comp>
+    <comp lib="9" loc="(850,200)" name="Text">
+      <a name="text" val="P1 LED" />
+      <a name="font" val="SansSerif bold 16" />
+      <a name="color" val="#28354a" />
+      <a name="halign" val="left" />
+      <a name="valign" val="center" />
+    </comp>
+    <comp lib="9" loc="(850,500)" name="Text">
+      <a name="text" val="P2 LED" />
+      <a name="font" val="SansSerif bold 16" />
+      <a name="color" val="#28354a" />
+      <a name="halign" val="left" />
+      <a name="valign" val="center" />
+    </comp>
+  </circuit>
+</project>

@@ -20,8 +20,14 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="page-header wrap">
-    <span class="version">Logisim-evolution <span>5.1.0</span></span>
-    <nav aria-label="On this page">
+    <div class="header-meta">
+      <span class="version">Logisim-evolution <span>5.1.0</span></span>
+      <nav class="version-switch" aria-label="Circuit version">
+        <a href="./" aria-current="page">v2 · SR latch</a>
+        <a href="v1/">v1 · NOR gates</a>
+      </nav>
+    </div>
+    <nav class="section-nav" aria-label="On this page">
       <a href="#setup">Setup</a>
       <a href="#demo">Demo</a>
       <a href="#logic">How it works</a>
@@ -42,7 +48,7 @@
       </div>
       <figure class="recording">
         <video src="media/demo.mp4" poster="media/demo-poster.png" width="944" height="720" controls playsinline preload="none" aria-labelledby="recording-label"></video>
-        <figcaption id="recording-label">24-second demo · P1 wins → P2 blocked → reset → P2 wins</figcaption>
+        <figcaption id="recording-label">Demo · P1 wins → P2 blocked → reset → P2 wins</figcaption>
       </figure>
     </section>
 
@@ -68,7 +74,7 @@
         </li>
         <li>
           <div class="step">
-            <div><h3>Click RESET, start the clock</h3><p>Click <b>RESET</b> to clear the red wires. Choose <b>4 Hz</b> in the toolbar, click the green ▶, and confirm it says <b>Running</b>.</p></div>
+            <div><h3>Start the clock</h3><p>Choose <b>4 Hz</b> in the toolbar, click the green ▶, and confirm it says <b>Running</b>.</p></div>
             <a class="still" href="media/step-run.png"><img src="media/step-run.png" alt="Toolbar showing Running at 4 Hz" loading="lazy"></a>
           </div>
         </li>
@@ -109,7 +115,7 @@
       <h2 id="logic-title">How it works</h2>
       <div class="logic">
         <a class="still circuit" href="media/circuit.png" aria-label="Open the full-size circuit image">
-            <img src="media/circuit.png" alt="Complete Logisim circuit showing both NOR latches and the clock-gated LEDs" loading="lazy">
+            <img src="media/circuit.png" alt="Complete Logisim circuit showing both S-R Flip-Flops and the clock-gated LEDs" loading="lazy">
           </a>
         <div class="logic-overview">
           <div class="equations">
@@ -117,12 +123,14 @@
 Set2 = P2 · ¬P1 · ¬L1
 LED1 = L1 · CLK
 LED2 = L2 · CLK</code>
-            <p>Set1 sets NOR-latch output L1. Set2 sets L2. RESET clears both.</p>
+            <p>Set1 and Set2 drive the <code>S</code> inputs. RESET drives each <code>R</code> and clear pin. The <code>Q</code> outputs are L1 and L2.</p>
+            <small>v2 · NOR pair → S-R Flip-Flop. Same input logic, feedback, and LEDs.</small>
           </div>
         </div>
         <dl class="reference">
-          <div><dt>Why a NOR latch?</dt><dd>Two cross-coupled NOR gates hold the winner until RESET.</dd></div>
-          <div><dt>Why AND with the clock?</dt><dd>Only the winner’s LED follows the clock.</dd></div>
+          <div><dt>Why an S-R Flip-Flop?</dt><dd>Set Trigger to <b>High Level</b> and tie the clock pin to <code>1</code>. The flip-flop acts as a latch.</dd></div>
+          <div><dt>Why is RESET wired twice?</dt><dd><code>R</code> alone loses to a held <code>S</code>. The clear pin wins.</dd></div>
+          <div><dt>Where does the Logisim Clock go?</dt><dd>Only to the LED gates. The winner’s LED blinks until RESET.</dd></div>
           <div><dt>Why does the loser get blocked?</dt><dd><code>¬L1</code> and <code>¬L2</code> hold the other player’s Set low.</dd></div>
           <div><dt>What about a tie?</dt><dd>From reset, if both go high together, P1 wins: <code>¬P1</code> keeps Set2 low. <a href="media/state-tie.png">Both inputs high from reset</a></dd></div>
         </dl>
@@ -134,7 +142,6 @@ LED2 = L2 · CLK</code>
       <dl class="reference">
         <div><dt>LED lights but won’t blink</dt><dd>Toolbar says <b>Paused</b>. Click ▶. Or <b>Simulate → Auto-Tick Enabled</b>.</dd></div>
         <div><dt>Clicks move parts around</dt><dd>Wrong tool. Press <kbd>Ctrl</kbd>+<kbd>1</kbd> for Poke.</dd></div>
-        <div><dt>Red wires after opening</dt><dd>Normal before the first round. Click RESET.</dd></div>
         <div><dt>Circuit opens as text</dt><dd>Right-click the download, <b>Save link as...</b>, keep the <code>.circ</code> ending.</dd></div>
         <div><dt>SmartScreen warns on the installer</dt><dd>It is the official 5.1.0 release. <b>More info → Run anyway</b>.</dd></div>
       </dl>

@@ -66,38 +66,35 @@
     <wire from="(160,130)" to="(160,140)" />
     <wire from="(160,140)" to="(440,140)" />
     <wire from="(440,140)" to="(440,180)" />
-    <wire from="(440,180)" to="(550,180)" />
     <wire from="(70,140)" to="(160,140)" />
     <wire from="(70,140)" to="(70,560)" />
     <wire from="(70,560)" to="(440,560)" />
     <wire from="(440,520)" to="(440,560)" />
-    <wire from="(440,520)" to="(550,520)" />
     <wire from="(320,220)" to="(390,220)" />
-    <wire from="(390,220)" to="(390,310)" />
-    <wire from="(390,310)" to="(560,310)" />
-    <wire from="(560,290)" to="(560,310)" />
-    <wire from="(540,290)" to="(560,290)" />
-    <wire from="(320,480)" to="(390,480)" />
-    <wire from="(390,390)" to="(390,480)" />
-    <wire from="(390,390)" to="(560,390)" />
-    <wire from="(560,390)" to="(560,410)" />
-    <wire from="(540,410)" to="(560,410)" />
-    <wire from="(460,270)" to="(480,270)" />
-    <wire from="(460,220)" to="(460,270)" />
-    <wire from="(460,220)" to="(550,220)" />
-    <wire from="(630,200)" to="(630,250)" />
-    <wire from="(540,250)" to="(630,250)" />
-    <wire from="(460,430)" to="(480,430)" />
-    <wire from="(460,430)" to="(460,480)" />
-    <wire from="(460,480)" to="(550,480)" />
-    <wire from="(630,450)" to="(630,500)" />
-    <wire from="(540,450)" to="(630,450)" />
+    <wire from="(390,200)" to="(390,220)" />
+    <wire from="(390,200)" to="(550,200)" />
+    <wire from="(440,180)" to="(500,180)" />
+    <wire from="(500,180)" to="(500,220)" />
+    <wire from="(500,220)" to="(550,220)" />
+    <wire from="(530,240)" to="(550,240)" />
     <wire from="(610,200)" to="(630,200)" />
+    <wire from="(320,480)" to="(390,480)" />
+    <wire from="(390,480)" to="(390,500)" />
+    <wire from="(390,500)" to="(550,500)" />
+    <wire from="(440,520)" to="(500,520)" />
+    <wire from="(500,520)" to="(550,520)" />
+    <wire from="(530,540)" to="(550,540)" />
+    <wire from="(610,500)" to="(630,500)" />
+    <wire from="(500,220)" to="(500,270)" />
+    <wire from="(500,270)" to="(580,270)" />
+    <wire from="(580,250)" to="(580,270)" />
+    <wire from="(500,520)" to="(500,570)" />
+    <wire from="(500,570)" to="(580,570)" />
+    <wire from="(580,550)" to="(580,570)" />
     <wire from="(630,200)" to="(650,200)" />
     <wire from="(650,200)" to="(680,200)" />
     <wire from="(680,180)" to="(680,200)" />
     <wire from="(680,180)" to="(730,180)" />
-    <wire from="(610,500)" to="(630,500)" />
     <wire from="(630,500)" to="(650,500)" />
     <wire from="(650,500)" to="(680,500)" />
     <wire from="(680,500)" to="(680,520)" />
@@ -167,19 +164,23 @@
       <a name="negate0" val="true" />
       <a name="negate1" val="true" />
     </comp>
-    <comp lib="1" loc="(610,200)" name="NOR Gate">
-      <a name="inputs" val="2" />
+    <comp lib="5" loc="(560,190)" name="S-R Flip-Flop">
+      <a name="appearance" val="logisim_evolution" />
+      <a name="label" val="SR1" />
+      <a name="labelfont" val="SansSerif bold 14" />
+      <a name="trigger" val="high" />
     </comp>
-    <comp lib="1" loc="(480,270)" name="NOR Gate">
-      <a name="inputs" val="2" />
-      <a name="facing" val="west" />
+    <comp lib="0" loc="(530,240)" name="Constant">
+      <a name="value" val="0x1" />
     </comp>
-    <comp lib="1" loc="(480,430)" name="NOR Gate">
-      <a name="inputs" val="2" />
-      <a name="facing" val="west" />
+    <comp lib="5" loc="(560,490)" name="S-R Flip-Flop">
+      <a name="appearance" val="logisim_evolution" />
+      <a name="label" val="SR2" />
+      <a name="labelfont" val="SansSerif bold 14" />
+      <a name="trigger" val="high" />
     </comp>
-    <comp lib="1" loc="(610,500)" name="NOR Gate">
-      <a name="inputs" val="2" />
+    <comp lib="0" loc="(530,540)" name="Constant">
+      <a name="value" val="0x1" />
     </comp>
     <comp lib="1" loc="(780,200)" name="AND Gate">
       <a name="inputs" val="2" />
