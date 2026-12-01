@@ -182,8 +182,8 @@ video {
   border: 1px solid var(--rule);
   border-radius: .25rem;
 }
-.equations p { font-size: .875rem; font-weight: 650; }
 .equations code + p { margin-top: .75rem; }
+.equations p { margin-top: .625rem; color: var(--muted); font-size: .875rem; font-weight: 400; }
 .equations > code { display: block; white-space: pre; overflow-x: auto; line-height: 1.7; }
 .equations small { display: block; margin-top: .625rem; color: var(--muted); font-size: .8125rem; }
 .circuit { display: block; width: 100%; margin-bottom: 1rem; background: #fff; }
@@ -204,7 +204,7 @@ video {
 
 @media (max-width: 51rem) {
   .overview { grid-template-columns: 1fr; }
-  .guide-section { grid-template-columns: 1fr; }
+  .guide-section { grid-template-columns: minmax(0, 1fr); }
   .recording { width: min(100%, 36rem); }
 }
 
@@ -215,5 +215,6 @@ video {
   .step, .reference div { grid-template-columns: 1fr; }
   .logic-overview { flex-direction: column; align-items: stretch; }
   .steps.demo { grid-template-columns: 1fr; }
+  .recording video { aspect-ratio: 944 / 816; object-position: top; }
   .step { padding-block: .75rem; }
 }

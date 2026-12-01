@@ -62,14 +62,14 @@
         </li>
         <li>
           <div class="step">
-            <div><h3>Start the clock</h3><p>Choose <b>4 Hz</b> in the toolbar. If it says <b>Paused</b>, click the green ▶ once. Confirm it says <b>Running</b>.</p></div>
-            <a class="still" href="media/step-run.png"><img src="media/step-run.png" alt="Toolbar showing Running at 4 Hz" loading="lazy"></a>
+            <div><h3>Pick the Poke tool</h3><p>Click the hand icon or press <kbd>Ctrl</kbd>+<kbd>1</kbd>.</p></div>
+            <a class="still" href="media/step-poke.png"><img src="media/step-poke.png" alt="Poke tool selected in the toolbar" loading="lazy"></a>
           </div>
         </li>
         <li>
           <div class="step">
-            <div><h3>Pick the Poke tool</h3><p>Click the hand icon or press <kbd>Ctrl</kbd>+<kbd>1</kbd>.</p></div>
-            <a class="still" href="media/step-poke.png"><img src="media/step-poke.png" alt="Poke tool selected in the toolbar" loading="lazy"></a>
+            <div><h3>Click RESET, start the clock</h3><p>Click <b>RESET</b> to clear the red wires. Choose <b>4 Hz</b> in the toolbar, click the green ▶, and confirm it says <b>Running</b>.</p></div>
+            <a class="still" href="media/step-run.png"><img src="media/step-run.png" alt="Toolbar showing Running at 4 Hz" loading="lazy"></a>
           </div>
         </li>
       </ol>
@@ -80,7 +80,7 @@
       <ol class="steps demo">
         <li>
           <div class="step">
-            <div><h3>Click RESET</h3><p>Red latch wires clear. Both LEDs off.</p></div>
+            <div><h3>Click RESET</h3><p>Both LEDs off.</p></div>
             <a class="still" href="media/step-reset.png"><img src="media/step-reset.png" alt="Circuit after RESET with both LEDs off" loading="lazy"></a>
           </div>
         </li>
@@ -113,11 +113,11 @@
           </a>
         <div class="logic-overview">
           <div class="equations">
-            <code>Set1   = P1 · ¬L2
-Set2   = P2 · ¬P1 · ¬L1
-L1, L2 = winner bits: NOR latches, set by Set, cleared by RESET
-LED1   = L1 · CLK
-LED2   = L2 · CLK</code>
+            <code>Set1 = P1 · ¬L2
+Set2 = P2 · ¬P1 · ¬L1
+LED1 = L1 · CLK
+LED2 = L2 · CLK</code>
+            <p>Set1 sets NOR-latch output L1. Set2 sets L2. RESET clears both.</p>
           </div>
         </div>
         <dl class="reference">
