@@ -244,3 +244,30 @@ video {
   .recording video { aspect-ratio: 944 / 816; object-position: top; }
   .step { padding-block: .75rem; }
 }
+
+.pin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .9375rem;
+  text-align: left;
+}
+.pin-table th, .pin-table td {
+  padding: .4375rem .875rem .4375rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.pin-table th { font-weight: 650; }
+.pin-table td { color: var(--muted); }
+.pin-table thead th { padding-top: 0; }
+.pin-table tr > :last-child { padding-right: 0; }
+.pin-table tbody tr:last-child > * { border-bottom: 0; }
+.pin-table td code { overflow-wrap: anywhere; }
+#build .step .still { width: 16rem; max-width: 100%; }
+.step .pin-table { margin-top: .625rem; }
+.wiring-key { margin-bottom: .625rem; color: var(--muted); font-size: .9375rem; }
+
+@media (max-width: 33rem) {
+  #build .step { grid-template-columns: minmax(0, 1fr); }
+  .pin-table { font-size: .875rem; }
+  .pin-table th, .pin-table td { padding-right: .5rem; }
+}

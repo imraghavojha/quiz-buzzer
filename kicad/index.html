@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build the two-player quiz buzzer in KiCad with 74HC logic and a 5 V supply.">
+  <title>Quiz Buzzer · KiCad</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>
+    document.addEventListener("error", (event) => {
+      if (event.target instanceof HTMLImageElement) {
+        (event.target.closest("figure") || event.target.closest(".still"))?.setAttribute("hidden", "");
+      }
+    }, true);
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-header wrap">
+    <div class="header-meta">
+      <span class="version">KiCad <span>7 / 8</span></span>
+      <nav class="version-switch" aria-label="Circuit version">
+        <a href="../" aria-label="Logisim v2 · SR latch">v2 · SR latch</a>
+        <a href="../v1/" aria-label="Logisim v1 · NOR gates">v1 · NOR gates</a>
+        <a href="./" aria-current="page">KiCad</a>
+      </nav>
+    </div>
+    <nav class="section-nav" aria-label="On this page">
+      <a href="#logic">Logic to chips</a>
+      <a href="#parts">Parts</a>
+      <a href="#wiring">Wiring</a>
+      <a href="#build">Build</a>
+      <a href="#notes">Notes</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="overview" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Quiz Buzzer</h1>
+        <p class="lead">The same buzzer, built with real 74HC chips on 5 V.</p>
+        <div class="downloads">
+          <a class="button primary" href="quiz-buzzer-kicad.zip" download>Download project <span>.zip</span></a>
+          <a class="button" href="quiz-buzzer.pdf" download>Schematic <span>.pdf</span></a>
+          <a class="button" href="quiz-buzzer.svg" download>Schematic <span>.svg</span></a>
+        </div>
+      </div>
+      <figure class="recording">
+        <a class="still" href="quiz-buzzer.svg"><img src="quiz-buzzer.svg" alt="Full schematic showing the buttons, winner latches, blink clock and LEDs"></a>
+        <figcaption>5 V schematic · <a href="quiz-buzzer.svg">Open full size</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="guide-section" id="logic" aria-labelledby="logic-title">
+      <h2 id="logic-title">Logic to chips</h2>
+      <table class="pin-table" aria-labelledby="logic-title">
+        <thead><tr><th scope="col">Logisim element</th><th scope="col">Hardware</th><th scope="col">Pins (inputs → output)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">P1, P2, RESET buttons</th><td>SW1, SW2, SW3</td><td>Each switch connects pin 1 (+5V) to pin 2 (signal).</td></tr>
+          <tr><th scope="row">Inverted inputs ¬L2, ¬P1, ¬L1</th><td>74HC14 · U1A, B, C</td><td>1 → 2 (A), 3 → 4 (B), 5 → 6 (C)</td></tr>
+          <tr><th scope="row">Set1 AND</th><td>74HC08 · U2A</td><td>1 (P1), 2 (nL2) → 3 (S1)</td></tr>
+          <tr><th scope="row">Set2 three-input AND</th><td>74HC08 · U2B, C</td><td>4 (P2), 5 (nP1) → 6. Feed 6 to 9, then 9 and 10 (nL1) → 8 (S2).</td></tr>
+          <tr><th scope="row">SR1 / v1 NOR pair</th><td>74HC02 · U4A, B</td><td>2 (RESET), 3 (nQ1) → 1 (L1). 5 (S1), 6 (L1) → 4 (nQ1).</td></tr>
+          <tr><th scope="row">SR2 / v1 NOR pair</th><td>74HC02 · U4C, D</td><td>8 (RESET), 9 (nQ2) → 10 (L2). 11 (S2), 12 (L2) → 13 (nQ2).</td></tr>
+          <tr><th scope="row">SR enable = 1</th><td>U4A–D</td><td>Both cross-coupled pairs respond continuously.</td></tr>
+          <tr><th scope="row">Clock</th><td>74HC14 · U1D, R4, C6</td><td>9 (OSC) → 8 (CLK). R4 feeds pin 8 back to pin 9.</td></tr>
+          <tr><th scope="row">P1 LED AND</th><td>74HC08 · U2D</td><td>12 (L1), 13 (CLK) → 11 (LED1_DRV)</td></tr>
+          <tr><th scope="row">P2 LED AND</th><td>74HC08 · U3A</td><td>1 (L2), 2 (CLK) → 3 (LED2_DRV)</td></tr>
+          <tr><th scope="row">P1 LED, P2 LED</th><td>R5 + D1, R6 + D2</td><td>Each driver feeds resistor pin 1. Pin 2 feeds LED anode 2. Cathode 1 goes to GND.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="guide-section" id="parts" aria-labelledby="parts-title">
+      <h2 id="parts-title">Parts list</h2>
+      <table class="pin-table" aria-labelledby="parts-title">
+        <thead><tr><th scope="col">Ref</th><th scope="col">Part</th><th scope="col">Purpose</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">U1</th><td>74HC14 hex Schmitt inverter</td><td>Invert L2, P1 and L1. Generate the blink clock.</td></tr>
+          <tr><th scope="row">U2</th><td>74HC08 quad AND</td><td>Set1, P2 · ¬P1, Set2 and the P1 LED gate.</td></tr>
+          <tr><th scope="row">U3</th><td>74HC08 quad AND</td><td>P2 LED gate. Three gates are spare.</td></tr>
+          <tr><th scope="row">U4</th><td>74HC02 quad NOR</td><td>Two gates per winner latch.</td></tr>
+          <tr><th scope="row">SW1–SW3</th><td>Tactile push buttons</td><td>Connect P1, P2 and RESET to +5V when pressed.</td></tr>
+          <tr><th scope="row">R1–R3</th><td>10 kΩ</td><td>Hold the three button inputs low when released.</td></tr>
+          <tr><th scope="row">R4</th><td>100 kΩ</td><td>Oscillator feedback.</td></tr>
+          <tr><th scope="row">C6</th><td>4.7 µF</td><td>Sets the blink rate with R4, about 2.5 Hz.</td></tr>
+          <tr><th scope="row">R5, R6</th><td>1 kΩ</td><td>Limit LED current to about 3 mA for red and 2 mA for blue.</td></tr>
+          <tr><th scope="row">D1, D2</th><td>Red LED, blue LED</td><td>D1 blinks for P1. D2 blinks for P2.</td></tr>
+          <tr><th scope="row">C1–C4</th><td>100 nF ceramic</td><td>Decouple each IC close to pins 14 and 7.</td></tr>
+          <tr><th scope="row">C5</th><td>10 µF</td><td>Bulk supply capacitor at J1.</td></tr>
+          <tr><th scope="row">J1</th><td>2-pin header</td><td>5 V supply input.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="guide-section" id="wiring" aria-labelledby="wiring-title">
+      <h2 id="wiring-title">Wiring plan</h2>
+      <div>
+        <p class="wiring-key"><code>U2.3</code> means pin 3 of chip U2. Connect all pins in each row.</p>
+        <table class="pin-table" aria-labelledby="wiring-title">
+          <thead><tr><th scope="col">Net</th><th scope="col">Pins</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>+5V</code></th><td><code>J1.1, U1.14, U2.14, U3.14, U4.14, SW1.1, SW2.1, SW3.1, C1.1, C2.1, C3.1, C4.1, C5.1</code></td></tr>
+            <tr><th scope="row"><code>GND</code></th><td><code>J1.2, U1.7, U2.7, U3.7, U4.7, R1.2, R2.2, R3.2, C1.2, C2.2, C3.2, C4.2, C5.2, C6.2, D1.1, D2.1, U1.11, U1.13, U3.4, U3.5, U3.9, U3.10, U3.12, U3.13</code></td></tr>
+            <tr><th scope="row"><code>P1</code></th><td><code>SW1.2, R1.1, U1.3, U2.1</code></td></tr>
+            <tr><th scope="row"><code>P2</code></th><td><code>SW2.2, R2.1, U2.4</code></td></tr>
+            <tr><th scope="row"><code>RESET</code></th><td><code>SW3.2, R3.1, U4.2, U4.8</code></td></tr>
+            <tr><th scope="row"><code>nL2</code></th><td><code>U1.2, U2.2</code></td></tr>
+            <tr><th scope="row"><code>nP1</code></th><td><code>U1.4, U2.5</code></td></tr>
+            <tr><th scope="row"><code>nL1</code></th><td><code>U1.6, U2.10</code></td></tr>
+            <tr><th scope="row"><code>S1</code></th><td><code>U2.3, U4.5</code></td></tr>
+            <tr><th scope="row"><code>P2_NOT_P1</code></th><td><code>U2.6, U2.9</code></td></tr>
+            <tr><th scope="row"><code>S2</code></th><td><code>U2.8, U4.11</code></td></tr>
+            <tr><th scope="row"><code>L1</code></th><td><code>U4.1, U4.6, U1.5, U2.12</code></td></tr>
+            <tr><th scope="row"><code>nQ1</code></th><td><code>U4.4, U4.3</code></td></tr>
+            <tr><th scope="row"><code>L2</code></th><td><code>U4.10, U4.12, U1.1, U3.1</code></td></tr>
+            <tr><th scope="row"><code>nQ2</code></th><td><code>U4.13, U4.9</code></td></tr>
+            <tr><th scope="row"><code>CLK</code></th><td><code>U1.8, R4.1, U2.13, U3.2</code></td></tr>
+            <tr><th scope="row"><code>OSC</code></th><td><code>U1.9, R4.2, C6.1</code></td></tr>
+            <tr><th scope="row"><code>LED1_DRV</code></th><td><code>U2.11, R5.1</code></td></tr>
+            <tr><th scope="row"><code>LED2_DRV</code></th><td><code>U3.3, R6.1</code></td></tr>
+            <tr><th scope="row"><code>D1_A</code></th><td><code>R5.2, D1.2</code></td></tr>
+            <tr><th scope="row"><code>D2_A</code></th><td><code>R6.2, D2.2</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="guide-section" id="build" aria-labelledby="build-title">
+      <h2 id="build-title">Build it in KiCad</h2>
+      <ol class="steps">
+        <li><div class="step"><div>
+          <h3>Create the project</h3>
+          <p>In KiCad Manager, choose <b>File → New Project…</b> (<kbd>Ctrl</kbd>+<kbd>N</kbd>). Name it <code>quiz-buzzer</code> and click <b>Save</b>.</p>
+        </div>
+          <a class="still" href="kicad-start.png"><img src="kicad-start.png" width="1280" height="770" alt="KiCad Manager with the File menu at the upper left" loading="lazy"></a>
+        </div></li>
+        <li><div class="step"><div>
+          <h3>Open the Schematic Editor</h3>
+          <p>Double-click <code>quiz-buzzer.kicad_sch</code> in the project tree. If prompted to configure symbol libraries, select the default library table and click <b>OK</b>.</p>
+        </div></div></li>
+        <li><div class="step"><div>
+          <h3>Place the four chips, one package at a time</h3>
+          <p>Press <kbd>A</kbd> for <b>Add Symbol</b>. Search <code>74HC14</code> for U1 and <code>74HC02</code> for U4. KiCad 7 has no 74HC08 symbol, so search <code>74LS08</code> for U2 and U3. It has the same pins, and you set its value to <code>74HC08</code>.</p>
+          <p>Start with unit A. Check <b>Place all units</b>, click <b>OK</b>, then click once per unit. For U1 place gates A–F and power unit G. For each of U2, U3 and U4 place gates A–D and power unit E. Press <kbd>Esc</kbd> after each package.</p>
+        </div>
+          <a class="still" href="kicad-add-symbol.png"><img src="kicad-add-symbol.png" width="976" height="655" alt="Choose Symbol with the 74LS08 gate units and Place all units selected" loading="lazy"></a>
+        </div></li>
+        <li><div class="step"><div>
+          <h3>Add the buttons, passives and supply</h3>
+          <p>Press <kbd>A</kbd> and choose <code>R</code> for R1–R6, <code>C</code> for C1–C4, <code>C_Polarized</code> for C5 and C6, and <code>LED</code> for D1 and D2, all from <b>Device</b>. Use <code>SW_Push</code> for SW1–SW3 and search <code>Conn_01x02</code> and choose <code>Connector:Conn_01x02_Pin</code> for J1.</p>
+          <p>Search <code>+5V</code>, <code>GND</code> and <code>PWR_FLAG</code> in the same chooser. Place one of each rail symbol and two flags near J1. Use <kbd>Ctrl</kbd>+<kbd>D</kbd> over a placed symbol to duplicate it.</p>
+        </div></div></li>
+        <li><div class="step"><div>
+          <h3>Set references and values</h3>
+          <p>Hover over a symbol and press <kbd>E</kbd> for <b>Symbol Properties</b>. Set <b>Reference</b> and <b>Value</b> from the <a href="#parts">parts list</a>. All units of a chip share its reference. Use <b>Tactile push button</b> for SW1–SW3, <b>Red LED</b> for D1 and <b>Blue LED</b> for D2. Click <b>OK</b>. Save with <kbd>Ctrl</kbd>+<kbd>S</kbd>.</p>
+        </div></div></li>
+        <li><div class="step"><div>
+          <h3>Connect the 5 V supply</h3>
+          <p>Hover over a pin and press <kbd>W</kbd> to start a wire. Click the destination pin, or double-click to end a short wire. For a named net, press <kbd>L</kbd>, enter its name, press <kbd>Enter</kbd> and click the wire end. Matching labels connect anywhere on this sheet.</p>
+          <p>Wire J1.1 to <b>+5V</b> and J1.2 to <b>GND</b>. Connect one <code>PWR_FLAG</code> to each. On all four power units, connect pin 14 to +5V and pin 7 to GND. Put C1–C4 across those pin pairs, pin 1 to +5V and pin 2 to GND. At J1, connect C5.1 (+) to +5V and C5.2 (−) to GND.</p>
+        </div></div></li>
+        <li><div class="step"><div>
+          <h3>Wire P1, P2 and RESET</h3>
+          <p>Connect SW1.1, SW2.1 and SW3.1 to +5V. Connect R1.2, R2.2 and R3.2 to GND. Label SW1.2 and R1.1 <code>P1</code>. Label SW2.2 and R2.1 <code>P2</code>. Label SW3.2 and R3.1 <code>RESET</code>.</p>
+        </div></div></li>
+        <li><div class="step"><div>
+          <h3>Invert the lockout signals</h3>
+          <p>On U1A, connect pin 1 to <code>L2</code> and label pin 2 <code>nL2</code>. On U1B, pin 3 takes <code>P1</code> and pin 4 gives <code>nP1</code>. On U1C, pin 5 takes <code>L1</code> and pin 6 gives <code>nL1</code>.</p>
+        </div></div></li>
+        <li><div class="step"><div>
+          <h3>Build the set gates</h3>
+          <p>On U2A, connect pin 1 to <code>P1</code> and pin 2 to <code>nL2</code>. Label pin 3 <code>S1</code>. On U2B, connect pin 4 to <code>P2</code> and pin 5 to <code>nP1</code>. Wire pin 6 to U2C pin 9 and label the wire <code>P2_NOT_P1</code>. Connect U2.10 to <code>nL1</code> and label U2.8 <code>S2</code>.</p>
+        </div></div></li>
+        <li><div class="step"><div>
+          <h3>Cross-couple the P1 latch</h3>
+          <p>On U4, connect pin 2 to <code>RESET</code> and pin 5 to <code>S1</code>. Wire output 1 to input 6 and label it <code>L1</code>. Wire output 4 back to input 3 and label it <code>nQ1</code>.</p>
+        </div></div></li>
+        <li><div class="step"><div>
+          <h3>Cross-couple the P2 latch</h3>
+          <p>On U4, connect pin 8 to <code>RESET</code> and pin 11 to <code>S2</code>. Wire output 10 to input 12 and label it <code>L2</code>. Wire output 13 back to input 9 and label it <code>nQ2</code>.</p>
+        </div></div></li>
+        <li><div class="step"><div>
+          <h3>Build the blink clock</h3>
+          <p>Join U1D output 8 to R4.1 and label it <code>CLK</code>. Join U1D input 9, R4.2 and C6.1 (+) and label it <code>OSC</code>. Connect C6.2 (−) to GND.</p>
+        </div></div></li>
+        <li><div class="step"><div>
+          <h3>Connect the winner LEDs</h3>
+          <p>On U2D, pin 12 takes <code>L1</code> and pin 13 takes <code>CLK</code>. Wire output 11 to R5.1 (<code>LED1_DRV</code>), then R5.2 to D1.2 (<code>D1_A</code>).</p>
+          <p>On U3A, pin 1 takes <code>L2</code> and pin 2 takes <code>CLK</code>. Wire output 3 to R6.1 (<code>LED2_DRV</code>), then R6.2 to D2.2 (<code>D2_A</code>). Ground the cathodes, D1.1 and D2.1.</p>
+        </div></div></li>
+        <li><div class="step"><div>
+          <h3>Finish the unused gates</h3>
+          <p>Ground U1 pins 11 and 13, and U3 pins 4, 5, 9, 10, 12 and 13. Hover over each unused output and press <kbd>Q</kbd> for a no-connect flag. Mark U1 pins 10 and 12, and U3 pins 6, 8 and 11.</p>
+        </div></div></li>
+        <li><div class="step"><div>
+          <h3>Assign footprints</h3>
+          <p>Choose <b>Tools → Assign Footprints…</b>. Select a reference in the center, then double-click its footprint on the right. Click <b>OK</b> and save with <kbd>Ctrl</kbd>+<kbd>S</kbd>.</p>
+          <table class="pin-table" aria-label="Through-hole footprint assignments">
+            <thead><tr><th scope="col">Ref</th><th scope="col">Footprint</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">U1–U4</th><td><code>Package_DIP:DIP-14_W7.62mm</code></td></tr>
+              <tr><th scope="row">SW1–SW3</th><td><code>Button_Switch_THT:SW_PUSH_6mm</code></td></tr>
+              <tr><th scope="row">R1–R6</th><td><code>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</code></td></tr>
+              <tr><th scope="row">C1–C4</th><td><code>Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</code></td></tr>
+              <tr><th scope="row">C5, C6</th><td><code>Capacitor_THT:CP_Radial_D5.0mm_P2.00mm</code></td></tr>
+              <tr><th scope="row">D1, D2</th><td><code>LED_THT:LED_D5.0mm</code></td></tr>
+              <tr><th scope="row">J1</th><td><code>Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</code></td></tr>
+            </tbody>
+          </table>
+        </div></div></li>
+        <li><div class="step">
+          <div><h3>Run the electrical rules check</h3>
+            <p>Choose <b>Inspect → Electrical Rules Checker</b> and click <b>Run ERC</b>. Expect <b>0 errors</b>. Double-click a violation to jump to its pin.</p>
+          </div>
+          <a class="still" href="kicad-erc.png"><img src="kicad-erc.png" width="1280" height="770" alt="Electrical Rules Checker showing zero errors and zero warnings" loading="lazy"></a>
+        </div></li>
+      </ol>
+    </section>
+
+    <section class="guide-section" id="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Notes</h2>
+      <dl class="reference">
+        <div><dt>Before the first round</dt><dd>With both player buttons released, press RESET once after power-up. The latches can start in either state.</dd></div>
+        <div><dt>Button bounce</dt><dd>The first contact sets the latch. Lockout holds the winner, so the buttons need no debounce.</dd></div>
+        <div><dt>Both LEDs blink</dt><dd>Nearly simultaneous presses can set both physical latches. Release the buttons and press RESET for a new round.</dd></div>
+        <div><dt>Dim blue LED</dt><dd>Keep R6 at 1 kΩ and choose a blue LED rated for good brightness at 2 mA. With a 3 V LED, 150 Ω would ask the gate to supply about 13 mA.</dd></div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>
