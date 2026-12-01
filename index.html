@@ -128,7 +128,7 @@ LED2 = L2 · CLK</code>
           </div>
         </div>
         <dl class="reference">
-          <div><dt>Why an S-R Flip-Flop?</dt><dd>Trigger is <b>High Level</b> and <code>E</code> is tied to <code>1</code>, so it acts as a latch: a press sets <code>Q</code> at once.</dd></div>
+          <div><dt>Why an S-R Flip-Flop?</dt><dd>Trigger is <b>High Level</b> and <code>E</code> is tied to <code>1</code>, so it acts as a latch. No clock edge needed.</dd></div>
           <div><dt>Why is RESET wired twice?</dt><dd>A held button can keep <code>S</code> high. Clear forces <code>Q</code> low while RESET is held.</dd></div>
           <div><dt>Where does the Logisim Clock go?</dt><dd>Only to the LED gates. The winner’s LED blinks until RESET.</dd></div>
           <div><dt>Why does the loser get blocked?</dt><dd><code>¬L1</code> and <code>¬L2</code> hold the other player’s Set low.</dd></div>
