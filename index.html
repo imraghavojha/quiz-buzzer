@@ -124,15 +124,15 @@ Set2 = P2 · ¬P1 · ¬L1
 LED1 = L1 · CLK
 LED2 = L2 · CLK</code>
             <p>Set1 and Set2 drive the <code>S</code> inputs. RESET drives each <code>R</code> and clear pin. The <code>Q</code> outputs are L1 and L2.</p>
-            <small>v2 · NOR pair → S-R Flip-Flop. Same input logic, feedback, and LEDs.</small>
+            <small>v2 · SR1 and SR2 replace the two NOR pairs. Input logic, feedback, and LEDs unchanged.</small>
           </div>
         </div>
         <dl class="reference">
-          <div><dt>Why an S-R Flip-Flop?</dt><dd>Set Trigger to <b>High Level</b> and tie the clock pin to <code>1</code>. The flip-flop acts as a latch.</dd></div>
-          <div><dt>Why is RESET wired twice?</dt><dd><code>R</code> alone loses to a held <code>S</code>. The clear pin wins.</dd></div>
+          <div><dt>Why an S-R Flip-Flop?</dt><dd>Trigger is <b>High Level</b> and <code>E</code> is tied to <code>1</code>, so it acts as a latch: a press sets <code>Q</code> at once.</dd></div>
+          <div><dt>Why is RESET wired twice?</dt><dd>A held button can keep <code>S</code> high. Clear forces <code>Q</code> low while RESET is held.</dd></div>
           <div><dt>Where does the Logisim Clock go?</dt><dd>Only to the LED gates. The winner’s LED blinks until RESET.</dd></div>
           <div><dt>Why does the loser get blocked?</dt><dd><code>¬L1</code> and <code>¬L2</code> hold the other player’s Set low.</dd></div>
-          <div><dt>What about a tie?</dt><dd>From reset, if both go high together, P1 wins: <code>¬P1</code> keeps Set2 low. <a href="media/state-tie.png">Both inputs high from reset</a></dd></div>
+          <div><dt>What about a tie?</dt><dd>From reset, if both go high together, <a href="media/state-tie.png">P1 wins</a>: <code>¬P1</code> keeps Set2 low.</dd></div>
         </dl>
       </div>
     </section>
